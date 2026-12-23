@@ -1,0 +1,3 @@
+p*.jsonl
+__pycache__/
+node_modules/
