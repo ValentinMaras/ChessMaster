@@ -5,8 +5,7 @@
 <meta name="description" content="Schach lernen und trainieren: Tagestraining, Kurs, Taktikaufgaben, Endspiele und Partien gegen den Computer.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1f3f9e" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#152a66" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#cda271">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +13,8 @@
 <meta name="apple-mobile-web-app-title" content="Schach">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-:root{color-scheme:light dark;--field:light-dark(#1f3f9e,#152a66);--bg:light-dark(#fff,#10131f);--ink:light-dark(#141a2e,#eef1fa);--mute:light-dark(#56607c,#a5aec8);--line:light-dark(#d5dbea,#2d3550);--soft:light-dark(#eaf0fb,#1c2338);--act:light-dark(#1f3f9e,#8fb0ff);--on:light-dark(#fff,#10131f);--sun:#ffc93c;--bad:light-dark(#c02d1c,#ff8a78);--good:light-dark(#0f6b57,#6fd9bd)}
+:root{color-scheme:light dark;--field:#8a5a33;--bg:light-dark(#fdf8f0,#1c130d);--ink:light-dark(#2c190d,#f5e9d8);--mute:light-dark(#745741,#c4a98e);--line:light-dark(#e5d3bc,#46321f);--soft:light-dark(#f4e6d2,#322216);--act:light-dark(#6b3f20,#e0ae74);--on:light-dark(#fff,#24150b);--sun:light-dark(#8c3f17,#d9803f);--bad:light-dark(#b3291a,#ff9a85);--good:light-dark(#4c6a1f,#b5cf7c);
+--holz:#2c190d;--nav:#472a14;--q1:#e8c994;--q2:#935d36;--c1:#7a4926;--c2:#fbe6c2;--l1:#f3cf6d;--l2:#cf9a35;--dot:#2a140699;--wf:#fbeed3;--ws:#3a2010;--bf:#331b0d;--bs:#170a03;--bd:#ecd2a4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -27,24 +27,24 @@ h1,h2,h3,p{margin:0}h1{font-weight:600;font-size:20px;line-height:1.1}h2{font-we
 <style>
 body{overflow:hidden}
 #app{--s:min(100vw - 12px,100dvh - 304px);height:100dvh;display:flex;flex-direction:column}
-#stage{flex:none;background:var(--field);color:#fff;padding:0 6px 8px;display:flex;flex-direction:column;align-items:center}
+#stage{flex:none;background:#cda271 url(holz/buche.jpg) center/cover;color:var(--holz);padding:0 6px 8px;display:flex;flex-direction:column;align-items:center}
 nav{width:max(var(--s),min(100%,340px));display:flex;justify-content:space-between}
-nav button{background:none;border:0;border-radius:0;border-bottom:3px solid transparent;padding:0 5px;color:#d3defb;font-size:16px}
-nav button[aria-current=page]{color:#fff;border-color:var(--sun)}
+nav button{background:none;border:0;border-radius:0;border-bottom:3px solid transparent;padding:0 5px;color:var(--nav);font-size:16px}
+nav button[aria-current=page]{color:var(--holz);border-color:#8c3f17}
 #task{width:max(var(--s),min(100%,340px));display:flex;align-items:center;gap:9px;height:40px;padding:0 4px;font-weight:500;font-size:17px;line-height:1.15}
-#task i{flex:none;width:17px;height:17px;border-radius:50%;border:2px solid #fff}#task i.b{background:#141a2e}#task i.w{background:#fff}
+#task i{flex:none;width:17px;height:17px;border-radius:50%;border:2px solid var(--holz)}#task i.b{background:var(--holz)}#task i.w{background:#fff}
 #board{position:relative;width:var(--s);height:var(--s);touch-action:none;user-select:none;-webkit-user-select:none;border-radius:4px;overflow:hidden}
 #sq{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr)}
-#sq>div{position:relative;background:#eaf0fb;color:#4a68ad;font-size:13px;line-height:1;font-weight:500}#sq>div.d{background:#6f93d6;color:#0f2050}
-#sq .last{background:#ffe08a}#sq .d.last{background:#eebd45}#sq .sel{box-shadow:inset 0 0 0 4px #ffc93c}#sq .chk{background:#f08b7c}#sq .hint{box-shadow:inset 0 0 0 5px #ffc93c}#sq .cur{outline:3px dashed #141a2e;outline-offset:-4px}
-#sq .dot::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#14204a99}#sq .cap::after{content:"";position:absolute;inset:5%;border-radius:50%;border:4px solid #14204a99}
+#sq>div{position:relative;background:var(--q1);color:var(--c1);font-size:13px;line-height:1;font-weight:500}#sq>div.d{background:var(--q2);color:var(--c2)}
+#sq .last{background:var(--l1)}#sq .d.last{background:var(--l2);color:var(--holz)}#sq>div:not(.last,.chk){background-image:url(holz/feld-hell.jpg);background-size:460% 460%}#sq>div.d:not(.last,.chk){background-image:url(holz/feld-dunkel.jpg)}#sq>div:nth-child(3n){background-position:20% 63%}#sq>div:nth-child(5n+1){background-position:84% 12%}#sq>div:nth-child(7n+2){background-position:48% 91%}#sq>div:nth-child(4n+3){background-position:67% 38%}#sq>div:nth-child(11n+5){background-position:5% 77%}#sq .sel{box-shadow:inset 0 0 0 4px #ffc93c}#sq .chk{background:#f08b7c}#sq .hint{box-shadow:inset 0 0 0 5px #ffc93c}#sq .cur{outline:3px dashed var(--holz);outline-offset:-4px}
+#sq .dot::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--dot)}#sq .cap::after{content:"";position:absolute;inset:5%;border-radius:50%;border:4px solid var(--dot)}
 #sq b{position:absolute;font-weight:500;left:3px;top:2px}#sq u{position:absolute;text-decoration:none;right:3px;bottom:2px}
 #pcs div{position:absolute;width:12.5%;height:12.5%;left:0;top:0;transition:transform .2s ease-out;pointer-events:none}#pcs.ruhig div{transition:none}#pcs div.drag{transition:none;z-index:5}
 #pcs svg{width:100%;height:100%;display:block;overflow:visible}
-.w{--f:#fff;--s:#141a2e;--d:#141a2e}.b{--f:#1a2138;--s:#0a0e1c;--d:#e6ecfb}
+.w{--f:var(--wf);--s:var(--ws);--d:var(--ws)}.b{--f:var(--bf);--s:var(--bs);--d:var(--bd)}#pcs svg{filter:drop-shadow(0 1.500px 1px #0006)}#board{box-shadow:0 0 0 4px #6b3f20,0 3px 10px #0005}#arr{filter:drop-shadow(0 0 1.500px #2a1406)}
 #arr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
-#prom{position:absolute;inset:0;background:#0a1230b0;display:flex;align-items:center;justify-content:center;gap:6px;z-index:8}
-#prom button{width:21%;aspect-ratio:1;background:#eaf0fb;border:0;padding:4px}
+#prom{position:absolute;inset:0;background:#1c0f06b0;display:flex;align-items:center;justify-content:center;gap:6px;z-index:8}
+#prom button{width:21%;aspect-ratio:1;background:var(--l1);border:0;padding:4px}
 #panel{flex:1;min-height:0;overflow:auto;padding:10px 12px 12px;max-width:640px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 #panel.voll{gap:14px;padding:18px 16px 14px}#panel.voll>*{flex-shrink:0}#heute h2{font-size:26px}
 #hL{list-style:none;margin:0;padding:0;flex:1 1 auto!important;display:flex;flex-direction:column;justify-content:space-evenly;max-height:270px}#hL li{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}#hL li:last-child{border:0}#hL b{font-weight:500;font-size:18px;display:block;line-height:1.2}#hL small{font-size:15px;color:var(--mute)}#hL em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}#hL svg{width:40px;height:40px;background:var(--field);border-radius:6px;padding:3px}#hL .ok svg{background:var(--good)}#hL .ok em{color:var(--good)}
@@ -54,7 +54,7 @@ nav button[aria-current=page]{color:#fff;border-color:var(--sun)}
 @media(min-width:860px),(orientation:landscape) and (max-height:500px){#app,#app.kurs{--s:min(58vw,100dvh - 108px);flex-direction:row}#stage{flex:1 1 auto;padding:4px 12px 12px;justify-content:center}#panel{flex:0 0 38%;max-width:460px;margin:0;padding:20px;gap:14px}#panel.voll{flex:1 1 62%;max-width:720px}.solo #stage{flex:0 0 340px;justify-content:flex-start}.solo nav{flex-direction:column;align-items:flex-start;width:100%}.msg{flex:0 0 auto!important}}
 @media(orientation:landscape) and (max-height:500px){#panel.voll{display:grid;grid-template-columns:1.2fr 1fr;grid-auto-rows:min-content;gap:8px 20px;align-content:start;padding:10px 14px}#hL{grid-column:1;grid-row:2/6;max-height:none}#heute>div:first-child{grid-column:1/-1}#panel.voll>#hGo,#hW,#nums,#hStat{grid-column:2}#nums strong{font-size:22px!important}#nums div{font-size:13px}.solo #stage{flex-basis:150px}#panel{padding:10px 12px;gap:8px}}
 .msg{flex:1 1 auto;min-height:0;overflow:auto}.msg h2{font-size:20px}.msg p{font-size:16px;line-height:1.35}.msg .g{color:var(--good)}.msg .r{color:var(--bad)}
-dialog{border:0;border-radius:12px 12px 0 0;padding:18px 16px 20px;width:min(100%,520px);max-width:none;max-height:92dvh;margin:auto auto 0;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#0a1230a0}dialog[open]{display:flex;flex-direction:column;gap:14px}
+dialog{border:0;border-radius:12px 12px 0 0;padding:18px 16px 20px;width:min(100%,520px);max-width:none;max-height:92dvh;margin:auto auto 0;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#1c0f06a0}dialog[open]{display:flex;flex-direction:column;gap:14px}
 @media(min-width:700px){dialog{margin:auto;border-radius:12px}}
 dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px}dialog header .btn{flex:none}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:var(--soft);border:0;padding:0 14px}.opt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.opt::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg) translate(-2px,-2px)}
@@ -105,7 +105,7 @@ section{display:contents}section[hidden]{display:none!important}
 <button class="opt" id="pMenu"><span></span></button></section>
 </main></div>
 <dialog id="dT" aria-labelledby="dTh"><header><h2 id="dTh">Aufgaben wählen</h2><button class="btn p" data-x>Fertig</button></header><label>Thema<select id="tTheme"></select></label><label>Schwierigkeit<select id="tDiff"><option value="0">Passt sich an</option><option value="-250">Leichter</option><option value="250">Schwerer</option></select></label><div><p class="mute" style="margin-bottom:4px">Taktikzahl neu setzen auf</p><div class="seg" id="lvSeg"></div></div></dialog>
-<dialog id="dS" aria-labelledby="dSh"><header><h2 id="dSh">Verlauf</h2><button class="btn" data-x>Schließen</button></header><svg id="chart" role="img" aria-label="Verlauf der Taktikzahl"></svg><h3>Trefferquote nach Thema</h3><div id="bars"></div><p class="mute">Die Taktikzahl ist geschätzt und nicht mit Elo oder DWZ vergleichbar. <span id="sync"></span></p><button class="btn" id="uOpen">Stand auf ein anderes Gerät übertragen</button><p class="mute">Version 0.1.2</p></dialog>
+<dialog id="dS" aria-labelledby="dSh"><header><h2 id="dSh">Verlauf</h2><button class="btn" data-x>Schließen</button></header><svg id="chart" role="img" aria-label="Verlauf der Taktikzahl"></svg><h3>Trefferquote nach Thema</h3><div id="bars"></div><p class="mute">Die Taktikzahl ist geschätzt und nicht mit Elo oder DWZ vergleichbar. <span id="sync"></span></p><button class="btn" id="uOpen">Stand auf ein anderes Gerät übertragen</button><p class="mute">Version 0.1.3</p></dialog>
 <dialog id="dU" aria-labelledby="dUh"><header><h2 id="dUh">Stand übertragen</h2><button class="btn" data-x>Schließen</button></header><p>Kopiere deinen Stand hier und füge ihn auf dem anderen Gerät an derselben Stelle ein. Beide Stände werden zusammengeführt.</p><button class="btn p" id="uCopy">Meinen Stand kopieren</button><label for="uTxt">Stand von einem anderen Gerät einfügen</label><textarea id="uTxt" rows="3" autocomplete="off" spellcheck="false"></textarea><button class="btn" id="uIn">Übernehmen</button><p id="uMsg" class="mute" role="status"></p></dialog>
 <dialog id="dK" aria-labelledby="dKh"><header><h2 id="dKh">Kurs</h2><button class="btn" data-x>Schließen</button></header><div id="kList"></div></dialog>
 <dialog id="dE" aria-labelledby="dEh"><header><h2 id="dEh">Endspiel wählen</h2><button class="btn" data-x>Schließen</button></header><ul class="list" id="eList"></ul></dialog>

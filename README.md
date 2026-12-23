@@ -18,6 +18,7 @@ Der Stand liegt nur im Browser (localStorage-Schlüssel `schach`, nicht umbenenn
 | `engine.js` | Schachregeln und Computergegner, läuft auch als Worker |
 | `kurs.json` | Lektionen, erzeugt mit `werkzeuge/kurs.py` |
 | `puzzles.json` | Aufgaben, aus Computerpartien erzeugt und mit Stockfish geprüft |
+| `holz/` | Holzbilder für Hintergrund und Felder, selbst erzeugt |
 | `sw.js` | Offline-Speicher |
 
 Neue Version: Nummer in `index.html` und `VERSION` in `sw.js` hochzählen.
