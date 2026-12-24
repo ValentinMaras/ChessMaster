@@ -27,7 +27,8 @@ h1,h2,h3,p{margin:0}h1{font-weight:600;font-size:20px;line-height:1.1}h2{font-we
 <style>
 body{overflow:hidden}
 #app{--s:min(100vw - 12px,100dvh - 304px);height:100dvh;display:flex;flex-direction:column}
-#stage{flex:none;background:#cda271 url(holz/buche.jpg) center/cover;color:var(--holz);padding:0 6px 8px;display:flex;flex-direction:column;align-items:center}
+/* sticky mit deckender Farbe über die ganze Breite: sonst zeichnet iOS ab 26 den oberen Rand installierter Web-Apps weich */
+#stage{position:sticky;top:0;z-index:1;flex:none;background:linear-gradient(#cda271,#cda27100 16px),#cda271 url(holz/buche.jpg) center/cover;color:var(--holz);padding:0 6px 8px;display:flex;flex-direction:column;align-items:center}
 nav{width:max(var(--s),min(100%,340px));display:flex;justify-content:space-between}
 nav button{background:none;border:0;border-radius:0;border-bottom:3px solid transparent;padding:0 5px;color:var(--nav);font-size:16px}
 nav button[aria-current=page]{color:var(--holz);border-color:#8c3f17}
@@ -105,7 +106,7 @@ section{display:contents}section[hidden]{display:none!important}
 <button class="opt" id="pMenu"><span></span></button></section>
 </main></div>
 <dialog id="dT" aria-labelledby="dTh"><header><h2 id="dTh">Aufgaben wählen</h2><button class="btn p" data-x>Fertig</button></header><label>Thema<select id="tTheme"></select></label><label>Schwierigkeit<select id="tDiff"><option value="0">Passt sich an</option><option value="-250">Leichter</option><option value="250">Schwerer</option></select></label><div><p class="mute" style="margin-bottom:4px">Taktikzahl neu setzen auf</p><div class="seg" id="lvSeg"></div></div></dialog>
-<dialog id="dS" aria-labelledby="dSh"><header><h2 id="dSh">Verlauf</h2><button class="btn" data-x>Schließen</button></header><svg id="chart" role="img" aria-label="Verlauf der Taktikzahl"></svg><h3>Trefferquote nach Thema</h3><div id="bars"></div><p class="mute">Die Taktikzahl ist geschätzt und nicht mit Elo oder DWZ vergleichbar. <span id="sync"></span></p><button class="btn" id="uOpen">Stand auf ein anderes Gerät übertragen</button><p class="mute">Version 0.1.3</p></dialog>
+<dialog id="dS" aria-labelledby="dSh"><header><h2 id="dSh">Verlauf</h2><button class="btn" data-x>Schließen</button></header><svg id="chart" role="img" aria-label="Verlauf der Taktikzahl"></svg><h3>Trefferquote nach Thema</h3><div id="bars"></div><p class="mute">Die Taktikzahl ist geschätzt und nicht mit Elo oder DWZ vergleichbar. <span id="sync"></span></p><button class="btn" id="uOpen">Stand auf ein anderes Gerät übertragen</button><p class="mute">Version 0.1.4</p></dialog>
 <dialog id="dU" aria-labelledby="dUh"><header><h2 id="dUh">Stand übertragen</h2><button class="btn" data-x>Schließen</button></header><p>Kopiere deinen Stand hier und füge ihn auf dem anderen Gerät an derselben Stelle ein. Beide Stände werden zusammengeführt.</p><button class="btn p" id="uCopy">Meinen Stand kopieren</button><label for="uTxt">Stand von einem anderen Gerät einfügen</label><textarea id="uTxt" rows="3" autocomplete="off" spellcheck="false"></textarea><button class="btn" id="uIn">Übernehmen</button><p id="uMsg" class="mute" role="status"></p></dialog>
 <dialog id="dK" aria-labelledby="dKh"><header><h2 id="dKh">Kurs</h2><button class="btn" data-x>Schließen</button></header><div id="kList"></div></dialog>
 <dialog id="dE" aria-labelledby="dEh"><header><h2 id="dEh">Endspiel wählen</h2><button class="btn" data-x>Schließen</button></header><ul class="list" id="eList"></ul></dialog>
@@ -420,6 +421,11 @@ function go(t) {
 document.querySelector('nav').onclick = e => { const t = e.target.dataset.tab; if (t) { D.on = false; if (t === 'taktik') T.rev = false; go(t); if (location.hash.slice(1) !== t) location.hash = t; } };
 addEventListener('hashchange', () => go(location.hash.slice(1)));
 loadGame(); draw(); go(location.hash.slice(1));
+// iOS prüft den oberen Rand erst nach einem Scrollen neu; die Seite selbst scrollt nie, darum einmal kurz 1 px hin und zurück
+if (navigator.standalone) {
+  const b = document.body.style, nudge = () => { if (document.hidden) return; b.minHeight = 'calc(100% + 1px)'; scrollTo(0, 1); requestAnimationFrame(() => requestAnimationFrame(() => { scrollTo(0, 0); b.minHeight = ''; })); };
+  addEventListener('pageshow', () => setTimeout(nudge, 150)); addEventListener('orientationchange', () => setTimeout(nudge, 400)); document.addEventListener('visibilitychange', nudge);
+}
 fetch('puzzles.json').then(r => r.json()).then(L => {
   P = L; for (const p of P) byId[p.id] = p; regOwn(); $('tTheme').innerHTML = '<option value="">Alle Themen</option>' + Object.keys(TH).filter(k => P.some(p => p.t.includes(k))).map(k => `<option value="${k}">${TH[k][0]} (${P.filter(p => p.t.includes(k)).length})</option>`).join('');
   if (tab === 'taktik') nextP(); if (tab === 'heute') drawHeute(); revBtn();
