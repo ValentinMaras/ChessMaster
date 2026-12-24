@@ -262,6 +262,103 @@ K+=[('Eröffnung',[
  dict(f='8/3P2k1/8/3K4/5R2/8/8/3r4 w - - 0 1',q='Der König ist herausgelaufen und steht im Schach. Bau die Brücke.',m=['f4d4'],ok='Keine Schachs mehr, der Bauer wird zur Dame.',nx='Stell den Turm zwischen deinen König und den schwarzen Turm.'),
  dict(f='4k3/7R/r7/3KP3/8/8/8/8 w - - 0 1',v='e5e6',q='Nun verteidigst du mit Schwarz. Der Bauer ist auf die sechste Reihe gezogen. Geh mit dem Turm ganz nach hinten.',m=['a6a1'],ok='Jetzt gibst du endlos Schach von hinten, und der König findet kein Versteck. Remis.',nx='Der Turm soll auf der a-Linie bis zur ersten Reihe zurück.'),
  dict(z=1,u='e:lu',t='Merke: Türme hinter die Freibauern. Zum Gewinnen hilft die Brücke, zum Retten das Dauerschach von hinten.')])])]
+SP='e4 e5 Nf3 Nc6 Bb5'
+K+=[('Taktik II',[
+('verteid','Den Verteidiger beseitigen',[
+ dict(f='5rk1/pp3pp1/5n1p/3b2B1/8/7P/PP3PP1/3RN1K1 w - - 0 1',t='Dein Turm greift den Läufer auf d5 an, aber der ist gedeckt. Statt aufzugeben, stellst du die nächste Frage: Wer deckt ihn, und kann ich den loswerden?',a=['d1d5']),
+ dict(q='Welche schwarze Figur beschützt den Läufer d5? Tippe darauf.',s=['f6'],ok='Alles hängt an diesem einen Springer.',nx='Prüfe, welche Figur nach einem Schlag auf d5 zurücknehmen könnte.'),
+ dict(q='Dann muss er weg.',m=['g5f6'],ok='Läufer gegen Springer, das ist erst einmal nur ein Tausch.',no=dict(d1d5='Zu früh! Der Springer schlägt zurück, und du verlierst den Turm für den Läufer.'),nx='Dein Läufer auf g5 kann den Springer schlagen.'),
+ dict(f='5rk1/pp3pp1/5B1p/3b4/8/7P/PP3PP1/3RN1K1 b - - 0 1',v='g7f6',q='Und jetzt?',m=['d1d5'],ok='Der Läufer steht ohne Schutz da. Du hast eine ganze Figur gewonnen.',nx='Der Läufer auf d5 hat keinen Beschützer mehr.'),
+ dict(f='6k1/pp3pp1/2n4p/4b3/1P6/7P/P4PP1/4R1K1 w - - 0 1',q='Man kann einen Verteidiger auch verjagen. Wer deckt e5, und wer kann ihn angreifen?',m=['b4b5'],ok='Springer und Läufer sind jetzt beide bedroht. Eine Figur geht verloren.',no=dict(e1e5='Der Springer c6 schlägt zurück. Vertreibe ihn zuerst.'),nx='Ein Bauer kann den Springer auf c6 angreifen.'),
+ dict(z=1,u='gewinn',t='Merke: Ist das Ziel gedeckt, greif den Beschützer an. Schlagen, verjagen oder fesseln, alles hilft.')]),
+('ablenk','Ablenken und Hinlenken',[
+ dict(f='4r1k1/5qp1/8/8/8/1Q6/5PP1/6KR w - - 0 1',t='Manchmal zwingst du eine Figur, ihren Posten zu verlassen. Das heißt Ablenkung. Hier ist der König selbst der einzige Beschützer seiner Dame.',a=['g8f7']),
+ dict(q='Lenke den König mit einem Schach ab.',m=['h1h8'],ok='Der König muss schlagen und lässt die Dame allein.',no=dict(b3f7='Dann nimmt der König zurück, und es ist nur ein Damentausch.'),nx='Dein Turm hat auf der h-Linie freie Bahn.'),
+ dict(f='4r1kR/5qp1/8/8/8/1Q6/5PP1/6K1 b - - 0 1',v='g8h8',q='Greif zu.',m=['b3f7'],ok='Dame für Turm, 9 gegen 5.',nx='Wer beschützt jetzt noch die Dame auf f7?'),
+ dict(f='R7/3q1pk1/6pp/8/4N3/7P/5PP1/6K1 w - - 0 1',q='Die Hinlenkung zieht eine Figur auf ein schlechtes Feld. Opfere so, dass danach eine Gabel möglich ist.',m=['a8g8'],ok='Auf g8 steht der König genau richtig, für dich.',nx='Von f6 aus trifft der Springer d7 und g8. Wie kommt der König nach g8?'),
+ dict(f='6R1/3q1pk1/6pp/8/4N3/7P/5PP1/6K1 b - - 0 1',v='g7g8',q='Jetzt die Gabel.',m=['e4f6'],ok='König und Dame. Den Turm hast du gegeben, die Dame bekommst du.',nx='Dein Springer springt nach f6.'),
+ dict(z=1,t='Merke: Ablenken zieht einen Verteidiger weg, Hinlenken zieht ein Opfer auf das falsche Feld. Beides beginnt oft mit einem Schach.')]),
+('ueberl','Überlastete Figuren',[
+ dict(f='3q2k1/5ppp/8/3n4/8/7P/3R1PP1/4R1K1 w - - 0 1',t='Eine Figur mit zwei Aufgaben ist überlastet. Zwingst du sie, die eine zu erfüllen, bleibt die andere liegen.'),
+ dict(q='Welche schwarze Figur muss hier d5 und e8 zugleich bewachen? Tippe darauf.',s=['d8'],ok='Sie deckt den Springer und schützt die Grundreihe vor dem Matt.',nx='Wer verhindert, dass dein Turm auf e8 matt setzt?'),
+ dict(q='Nutze das aus.',m=['d2d5'],ok='Ein Springer ist schon gewonnen. Schlägt die Dame zurück, kommt es noch schlimmer.',nx='Schlage die Figur, die nur die Dame deckt.'),
+ dict(f='3q2k1/5ppp/8/3R4/8/7P/5PP1/4R1K1 b - - 0 1',v='d8d5',q='Die Dame hat zurückgeschlagen. Bestrafe es.',m=['matt'],ok='Sie konnte nicht beides.',nx='Die Grundreihe ist jetzt unbewacht.'),
+ dict(f='3r2k1/5ppp/8/8/3b4/7P/3R1PP1/2R3K1 w - - 0 1',q='Dasselbe Prinzip mit einem Turm. Welcher Schlag gewinnt?',m=['d2d4'],ok='Schlägt der Turm zurück, dringst du auf c8 ein und setzt gleich darauf matt.',nx='Der Turm d8 deckt den Läufer und die Grundreihe.'),
+ dict(z=1,u='grundreihe',t='Merke: Suche Figuren, die zwei Dinge gleichzeitig bewachen. Dann nimm eines davon.')]),
+('zwischen','Der Zwischenzug',[
+ dict(f='4r1k1/5pp1/7p/8/1b6/2N4P/1P3PP1/4R1K1 w - - 0 1',t='Die meisten schlagen automatisch zurück. Oft gibt es aber einen besseren Zug dazwischen, meist ein Schach. Gleich schlägt Schwarz deinen Springer auf c3.',a=['b4c3']),
+ dict(f='4r1k1/5pp1/7p/8/1b6/2N4P/1P3PP1/4R1K1 b - - 0 1',v='b4c3',q='Nicht sofort zurückschlagen! Was geht vorher?',m=['e1e8'],ok='Mit Schach! Schwarz muss reagieren, und der Läufer hängt immer noch.',no=dict(b2c3='Dann schlägt Schwarz deinen Turm auf e1. Schau dir die e-Linie an.'),nx='Suche ein Schach, das gleich etwas schlägt.'),
+ dict(f='4R1k1/5pp1/7p/8/8/2b4P/1P3PP1/6K1 b - - 0 1',v='g8h7',q='Jetzt ist der richtige Moment.',m=['b2c3'],ok='Ein ganzer Turm mehr, nur wegen der Reihenfolge.',nx='Der Läufer auf c3 wartet noch.'),
+ dict(q='Welche Züge eignen sich am besten als Zwischenzug?',c=['Schachs','Ruhige Züge'],i=0,ok='Auf ein Schach muss der Gegner antworten. So behältst du das Heft in der Hand.',nx='Bei welchem Zug hat der Gegner keine freie Wahl?'),
+ dict(z=1,t='Merke: Vor jedem Zurückschlagen eine Sekunde warten. Gibt es ein Schach oder einen größeren Schlag dazwischen?')]),
+('rechnen','Varianten berechnen',[
+ dict(f='r5rk/5p1p/5R2/4B3/8/8/7P/7K w - - 0 1',t='Rechnen heißt: Ich ziehe, er antwortet, ich ziehe. Fang mit Zügen an, die ihm kaum Wahl lassen. Hier ist es matt in drei, und Schwarz hat kaum Auswahl.'),
+ dict(q='Der Läufer zielt auf den König, dein Turm steht im Weg. Zieh ihn mit Abzugsschach auf das beste Feld.',m=['f6a6'],ok='Schach vom Läufer, und der Turm greift a8 an. Am längsten hält f6.',nx='Der Turm soll dabei auch noch den Turm auf a8 ins Visier nehmen.'),
+ dict(f='r5rk/5p1p/R7/4B3/8/8/7P/7K b - - 0 1',v='f7f6',q='Bleib bei Zügen, die zwingen.',m=['e5f6'],ok='Wieder Schach. Jetzt bleibt nur Tg7.',no=dict(a6a8='Der andere Turm schlägt zurück. Halte lieber den Druck aufrecht.'),nx='Der Läufer kann mit Schach schlagen.'),
+ dict(f='r5rk/7p/R4B2/8/8/8/7P/7K b - - 0 1',v='g8g7',q='Und der letzte Zug.',m=['matt'],ok='Drei Züge tief gerechnet. Das geht, weil jeder Zug ein Schach war.',nx='Der Turm g7 ist gefesselt. Was steht noch auf der a-Linie?'),
+ dict(z=1,u='matt3',t='Merke: Prüfe zuerst Schachs, dann Schlagzüge, dann Drohungen. Stell dir nach jedem Zug die neue Stellung genau vor.')])]),
+('Berühmte Mattbilder',[
+('oper','Das Opernmatt',[
+ dict(f='1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5 b - - 0 1',o=1,t='Paul Morphy setzte so 1858 in der Pariser Oper matt, während die Vorstellung lief. Der Turm steht direkt vor dem König, der Läufer deckt ihn.',a=['g5d8']),
+ dict(f='4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w - - 0 1',q='Zwei Züge vorher. Der Springer d7 versperrt die Linie. Lenke ihn mit einem Damenopfer weg.',m=['b3b8'],ok='Der Springer muss schlagen und öffnet die d-Linie.',nx='Gib auf der achten Reihe Schach, auch wenn die Dame verloren geht.'),
+ dict(f='1Q2kb1r/p2n1ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 b - - 0 1',v='d7b8',q='Vollende es wie Morphy.',m=['matt'],ok='Eine der berühmtesten Partien aller Zeiten, nach nur 17 Zügen vorbei.',nx='Die d-Linie ist offen, und der Läufer bewacht d8.'),
+ dict(z=1,u='matt2',t='Merke: Ein König in der Mitte, eine offene Linie und ein Läufer, der das Feld davor bewacht. Entwicklung schlägt Material.')]),
+('arab','Das Arabische Matt',[
+ dict(f='7k/7R/5N2/8/8/8/5PPP/6K1 b - - 0 1',o=1,t='Eines der ältesten bekannten Mattbilder. Der Springer deckt den Turm und nimmt dem König zugleich das Feld g8. In der Ecke reicht das.',a=['f6h7'],h=['g8']),
+ dict(f='7k/R7/5N2/8/8/8/5PPP/6K1 w - - 0 1',q='Setze matt.',m=['matt'],ok='Turm und Springer allein genügen, wenn der König in der Ecke steht.',nx='Der Turm bleibt auf der siebten Reihe.'),
+ dict(f='5bk1/R7/8/3N4/8/8/5PPP/6K1 w - - 0 1',q='Hier fehlt noch ein Schritt. Treibe den König in die Ecke.',m=['d5f6'],ok='Der König hat nur noch h8.',nx='Der Springer gehört nach f6, und zwar mit Schach.'),
+ dict(f='5bk1/R7/5N2/8/8/8/5PPP/6K1 b - - 0 1',v='g8h8',q='Du kennst das Bild.',m=['matt'],ok='Muster erkennen geht schneller als rechnen.',nx='Turm auf die h-Linie, gedeckt vom Springer.'),
+ dict(z=1,u='matt1',t='Merke: Springer auf f6 und Turm auf der siebten Reihe, da ist oft ein Matt auf h7 drin.')]),
+('boden','Das Matt der zwei Läufer',[
+ dict(f='2kr4/p2n1ppp/B1p5/8/5B2/8/PPP2PPP/6K1 b - - 0 1',o=1,t='Zwei Läufer kreuzen ihre Diagonalen wie Scheinwerfer. Der lang rochierte König ist zwischen eigenen Figuren gefangen. Das heißt Bodens Matt.',a=['a6c8','f4b8']),
+ dict(f='2kr4/pp1n1ppp/2p5/8/5B2/5Q2/PPP1BPPP/6K1 w - - 0 1',q='Der Bauer b7 schützt noch. Reiß die Stellung mit einem Opfer auf.',m=['f3c6'],ok='Der b-Bauer muss schlagen und gibt die Diagonale frei.',nx='Die Dame opfert sich auf c6 mit Schach.'),
+ dict(f='2kr4/pp1n1ppp/2Q5/8/5B2/8/PPP1BPPP/6K1 b - - 0 1',v='b7c6',q='Schalte den zweiten Scheinwerfer an.',m=['matt'],ok='Ein Läufer gibt Schach, der andere bewacht b8 und c7.',nx='Der Läufer e2 hat jetzt freie Sicht nach a6.'),
+ dict(z=1,u='opfer',t='Merke: Gegen den lang rochierten König sind zwei Läufer besonders gefährlich. Achte auf Opfer auf c6.')]),
+('anast','Anastasias Matt',[
+ dict(f='5r2/4Nppk/8/7R/8/8/5PPP/6K1 b - - 0 1',o=1,t='Der Springer auf e7 nimmt die Felder g8 und g6, der Turm gibt am Rand Schach. Der eigene Bauer g7 versperrt den letzten Ausweg.',h=['g8','g6','g7']),
+ dict(f='5r1k/4Nppp/8/7Q/8/4R3/5PPP/6K1 w - - 0 1',q='Der Bauer h7 hält die Linie noch zu. Öffne sie mit Gewalt.',m=['h5h7'],ok='Der König muss schlagen und steht auf der offenen Linie.',nx='Opfere die Dame auf h7.'),
+ dict(f='5r1k/4NppQ/8/8/8/4R3/5PPP/6K1 b - - 0 1',v='h8h7',q='Bring den Turm.',m=['matt'],ok='Der Name stammt aus einem Roman von 1803, in dem die Stellung vorkommt.',nx='Der Turm e3 kann über die dritte Reihe auf die h-Linie.'),
+ dict(z=1,u='matt2',t='Merke: Springer auf e7 und eine offene h-Linie, da liegt ein Matt in der Luft. Dafür darf auch die Dame gehen.')]),
+('damen','Damenmatts',[
+ dict(f='3rkr2/8/4Q3/8/8/8/5PPP/6K1 b - - 0 1',o=1,t='Das Epaulettenmatt: Links und rechts vom König stehen die eigenen Türme wie Schulterklappen einer Uniform. Die Dame nimmt ihm alles davor.',h=['d8','f8']),
+ dict(f='3rkr2/8/8/8/8/1Q6/5PPP/6K1 w - - 0 1',q='Setze matt.',m=['matt'],ok='Die Dame steht zwei Felder entfernt und braucht nicht einmal Deckung.',nx='Die Dame gehört auf die e-Linie, mit genau einem Feld Abstand zum König.'),
+ dict(f='6k1/5p1p/5PpQ/8/8/8/5PPP/6K1 w - - 0 1',q='Hier hilft ein vorgerückter Bauer. Setze matt.',m=['matt'],ok='Der Bauer auf f6 deckt die Dame. So ein Bauer vor dem König ist Gold wert.',nx='Welches Feld direkt neben dem König deckt dein Bauer f6?'),
+ dict(z=1,u='matt1',t='Merke: Gedeckt setzt die Dame direkt neben dem König matt. Mit Abstand klappt es, wenn eigene Figuren ihn einsperren.')])]),
+('Mehr Eröffnungen',[
+('spanisch','Die Spanische Partie',[
+ dict(f=N('e4 e5 Nf3 Nc6'),q='Die Spanische Partie beginnt wie die Italienische. Der Läufer geht aber weiter und greift den Verteidiger von e5 an.',m=['f1b5'],ok='Das kennst du aus Taktik II: Druck auf den Beschützer.',no=dict(f1c4='Das wäre Italienisch. Geh ein Feld weiter.'),nx='Der Läufer soll den Springer auf c6 angreifen.'),
+ dict(f=N(SP),v='a7a6',q='Schwarz fragt den Läufer, was er will. Zieh dich zurück, aber behalte den Springer im Blick.',m=['b5a4'],ok='Der Druck bleibt bestehen.',no=dict(b5c6='Auch gut, das ist die Abtauschvariante. Hier behalten wir den Läufer.'),nx='Bleib auf der Diagonale nach c6.'),
+ dict(f=N(SP+' a6 Ba4'),v='g8f6',q='Schwarz greift e4 an. Trotzdem hat jetzt etwas anderes Vorrang.',m=['e1g1'],ok='Nimmt Schwarz auf e4, holst du dir den Bauern über die e-Linie zurück.',nx='Denk an die dritte Regel für den Anfang.'),
+ dict(f=N(SP+' a6 Ba4 Nf6 O-O'),v='f8e7',q='Nun decke e4 mit einem Turm.',m=['f1e1'],ok='Damit droht auch Lxc6 und dann Sxe5.',nx='Der Turm neben dem König gehört auf die e-Linie.'),
+ dict(z=1,u='partie',t='Merke: e4, Sf3, Lb5, La4, Rochade, Te1. Danach folgen c3 und d4, um das Zentrum zu besetzen.')]),
+('dgambit','Das Damengambit',[
+ dict(f=N('d4 d5'),q='Greife das schwarze Zentrum mit einem Bauern an, auch wenn du ihn scheinbar verschenkst.',m=['c2c4'],ok='Das Damengambit. Es ist kein echtes Opfer, du bekommst den Bauern zurück.',nx='Der c-Bauer kann d5 angreifen.'),
+ dict(f=N('d4 d5 c4'),v='d5c4',q='Schwarz nimmt an. Öffne deinem Läufer den Weg zu c4.',m=['e2e3','e2e4'],ok='Der Läufer holt sich den Bauern zurück. Festhalten kann Schwarz ihn kaum.',nx='Welcher Bauer steht dem Läufer f1 im Weg?'),
+ dict(f=N('d4 d5 c4'),v='e7e6',q='Meist lehnt Schwarz ab. Entwickle einen Springer und erhöhe den Druck auf d5.',m=['b1c3'],ok='Bauer und Springer zielen jetzt auf d5.',no=dict(g1f3='Ein guter Zug, aber der andere Springer trifft d5 direkt.'),nx='Welcher Springer kann ein Feld mit Blick auf d5 erreichen?'),
+ dict(f=N('d4 d5 c4 e6 Nc3'),v='g8f6',q='Der Springer deckt d5. Du weißt, was man mit Verteidigern macht: Fessle ihn.',m=['c1g5'],ok='Er kann sich nur bewegen, wenn die Dame es verkraftet.',nx='Der Läufer c1 kann den Springer an die Dame fesseln.'),
+ dict(f=N('d4 d5 c4 e6 Nc3 Nf6 Bg5'),v='f8e7',q='Stütze das Zentrum und öffne den anderen Läufer.',m=['e2e3'],ok='Danach folgen Sf3, Ld3 und die Rochade.',nx='Ein kleiner Schritt mit dem e-Bauern.'),
+ dict(z=1,u='partie',t='Merke: d4, c4, Sc3, Lg5, e3, Sf3. Der Druck auf d5 ist dein roter Faden.')]),
+('sizil','Sizilianisch mit Schwarz',[
+ dict(f=N('e4'),q='Die beliebteste kämpferische Antwort auf e4. Greife nach d4, aber mit dem c-Bauern.',m=['c7c5'],ok='Du spiegelst nicht, sondern schaffst ungleiche Stellungen. Beide Seiten können gewinnen.',nx='Der c-Bauer geht zwei Felder.'),
+ dict(f=N('e4 c5'),v='g1f3',q='Bewache das Feld e5 mit einem Bauern.',m=['d7d6'],ok='So kann der weiße Bauer nicht einfach nach e5 vorrücken.',no=dict(b8c6='Auch sehr gut und oft gespielt. Hier nehmen wir den Bauernzug.',e7e6='Auch gut und oft gespielt. Hier soll der d-Bauer ziehen.'),nx='Der d-Bauer geht ein Feld.'),
+ dict(f=N('e4 c5 Nf3 d6'),v='d2d4',q='Weiß öffnet die Stellung. Tausche den Flügelbauern gegen den Zentrumsbauern.',m=['c5d4'],ok='Ein guter Tausch: Du hast jetzt zwei Zentrumsbauern, Weiß nur einen.',nx='Schlage auf d4.'),
+ dict(f=N('e4 c5 Nf3 d6 d4 cxd4'),v='f3d4',q='Entwickle einen Springer mit Angriff auf e4.',m=['g8f6'],ok='Weiß muss den Bauern decken, meist mit Sc3.',nx='Von f6 aus trifft der Springer e4.'),
+ dict(f=N('e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6'),v='b1c3',q='Jetzt wählst du dein System. Für den Anfang: Bereite mit dem g-Bauern den Läufer auf g7 vor.',m=['g7g6'],ok='Das ist der Drache. Der Läufer beherrscht bald die lange Diagonale.',no=dict(a7a6='Das ist die Najdorf-Variante, der Favorit vieler Weltmeister, aber mit viel Theorie.'),nx='Der g-Bauer geht ein Feld vor.'),
+ dict(z=1,u='partie',t='Merke: c5, d6, cxd4, Sf6, g6, Lg7. Dein Spiel liegt am Damenflügel und auf der offenen c-Linie.')]),
+('caro','Caro-Kann mit Schwarz',[
+ dict(f=N('e4'),q='Solide und leicht zu lernen: Bereite d5 mit dem c-Bauern vor.',m=['c7c6'],ok='Schlägt Weiß später auf d5, nimmst du mit dem Bauern zurück.',nx='Der c-Bauer geht nur ein Feld.'),
+ dict(f=N('e4 c6'),v='d2d4',q='Nun greif das Zentrum an.',m=['d7d5'],ok='Der Bauer e4 muss sich entscheiden: tauschen, decken oder vorrücken.',nx='Genau dafür war c6 gedacht.'),
+ dict(f=N('e4 c6 d4 d5'),v='e4e5',q='Weiß rückt vor. Bring den Läufer heraus, bevor du ihn mit e6 einsperrst.',m=['c8f5'],ok='Das ist der große Vorteil gegenüber der Französischen Verteidigung: Der Läufer ist frei.',nx='Der Läufer auf c8 hat freie Bahn.'),
+ dict(f=N('e4 c6 d4 d5 e5 Bf5'),v='g1f3',q='Jetzt darf der e-Bauer ziehen.',m=['e7e6'],ok='Deine Stellung ist fest wie eine Mauer. Später greifst du mit c5 das weiße Zentrum an.',nx='Stütze d5 und öffne den Läufer f8.'),
+ dict(z=1,u='partie',t='Merke: c6, d5, Lf5, e6, dann Sd7 und Se7. Erst der Läufer, dann e6. Das ist wie beim Londoner System.')]),
+('kid','Königsindisch mit Schwarz',[
+ dict(f=N('d4'),q='Gegen d4 lässt du Weiß das Zentrum und greifst es später an. Beginne mit dem Königsspringer.',m=['g8f6'],ok='Er verhindert erst einmal e4.',nx='Der Springer neben dem Läufer f8 zieht zur Mitte.'),
+ dict(f=N('d4 Nf6'),v='c2c4',q='Bereite dem Läufer einen Platz auf der langen Diagonale.',m=['g7g6'],ok='Das nennt man Fianchetto.',nx='Der g-Bauer macht Platz.'),
+ dict(f=N('d4 Nf6 c4 g6'),v='b1c3',q='Stell ihn dorthin.',m=['f8g7'],ok='Von g7 aus zielt er quer über das ganze Brett.',nx='Der Läufer geht ein Feld schräg nach vorn.'),
+ dict(f=N('d4 Nf6 c4 g6 Nc3 Bg7'),v='e2e4',q='Weiß hat ein riesiges Zentrum. Halte e5 im Auge.',m=['d7d6'],ok='So kann Weiß deinen Springer nicht sofort mit e5 verjagen.',no=dict(e8g8='Auch spielbar. Der Bauernzug ist genauer, weil er e5 gleich verhindert.'),nx='Der d-Bauer geht ein Feld.'),
+ dict(f=N('d4 Nf6 c4 g6 Nc3 Bg7 e4 d6'),v='g1f3',q='Was fehlt noch?',m=['e8g8'],ok='Dein König steht sicher hinter dem Läufer.',nx='Die dritte Regel für den Anfang.'),
+ dict(f=N('d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2'),q='Jetzt kommt der Plan: Greife das Zentrum mit dem e-Bauern an.',m=['e7e5'],ok='Schlägt Weiß zweimal, bekommst du den Bauern zurück. Schließt er die Stellung, stürmst du am Königsflügel.',nx='Der e-Bauer geht zwei Felder.'),
+ dict(z=1,u='partie',t='Merke: Sf6, g6, Lg7, d6, Rochade, e5. Diese Züge passen gegen fast alles, was mit d4 beginnt.')])])]
 e=ce.SimpleEngine.popen_uci('/usr/games/stockfish'); n=0
 for kap,L in K:
     for id,ti,ss in L:
@@ -285,6 +382,8 @@ for kap,L in K:
             for x in [s.get(k,'') for k in('t','q','ok','nx')]+list(s.get('no',{}).values()):
                 if len(x)>178: print('LANG',w,len(x))
 e.quit()
+for kap,L in K[8:9]:
+    for id,ti,ss in L: assert chess.Board(ss[0]['f']).is_checkmate(),id
 b=chess.Board('k7/2Q5/8/8/8/8/8/2K5 b - - 0 1'); assert b.is_stalemate(); assert chess.Board('7k/5Q2/6K1/8/8/8/8/8 b - - 0 1').is_stalemate(); assert chess.Board('k7/1Q6/1K6/8/8/8/8/8 b - - 0 1').is_checkmate(); assert chess.Board('R5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1').is_checkmate()
 b=chess.Board('7k/8/5K2/8/8/8/8/6Q1 w - - 0 1'); b.push_uci('g1g6'); assert b.is_stalemate()
 b=chess.Board(SM); b.push_uci('g8f6'); b.push_uci('h5f7'); assert b.is_checkmate()
