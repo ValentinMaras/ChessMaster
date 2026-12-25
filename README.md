@@ -3,7 +3,7 @@
 Schach lernen und trainieren, als installierbare Web-App. Läuft offline, ohne Konto und ohne Tracking.
 
 - **Heute:** Tagestraining aus fälligen Fehlern, einer Lektion und fünf neuen Aufgaben
-- **Kurs:** 50 geführte Lektionen in zehn Kapiteln, von den Grundlagen bis zu berühmten Mattbildern
+- **Kurs:** 65 geführte Lektionen in 13 Kapiteln, von den Grundlagen bis zu berühmten Partien
 - **Taktik:** 817 Aufgaben, Schwierigkeit passt sich an, Fehler kommen wieder
 - **Endspiele:** 11 Stellungen gegen den Computer
 - **Partie:** sieben Spielstufen, auf Wunsch mit Trainer, der vor groben Fehlern warnt, danach Auswertung der größten Fehler
