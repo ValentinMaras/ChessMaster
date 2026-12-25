@@ -102,15 +102,15 @@ section{display:contents}section[hidden]{display:none!important}
 <div class="row"><button class="btn" id="eHint">Tipp</button><button class="btn" id="eBack">Zurück</button><button class="btn" id="eNew">Neu</button><button class="btn p" id="eNext">Nächstes Endspiel</button></div>
 <button class="opt" id="eMenu"><span></span></button></section>
 <section id="partie" hidden><div class="msg" id="psay" aria-live="polite"></div><div id="moves" tabindex="0" aria-label="Zugliste"></div>
-<div class="row"><button class="btn" id="pHint">Tipp</button><button class="btn" id="pBack">Zurück</button><button class="btn" id="pGive">Aufgeben</button><button class="btn p" id="pRev">Auswerten</button><button class="btn" id="pPrev">Voriger</button><button class="btn p" id="pNxt">Nächster Fehler</button></div>
+<div class="row"><button class="btn p" id="pTake">Zurücknehmen</button><button class="btn" id="pGo">Trotzdem spielen</button><button class="btn" id="pHint">Tipp</button><button class="btn" id="pBack">Zurück</button><button class="btn" id="pGive">Aufgeben</button><button class="btn p" id="pRev">Auswerten</button><button class="btn" id="pPrev">Voriger</button><button class="btn p" id="pNxt">Nächster Fehler</button></div>
 <button class="opt" id="pMenu"><span></span></button></section>
 </main></div>
 <dialog id="dT" aria-labelledby="dTh"><header><h2 id="dTh">Aufgaben wählen</h2><button class="btn p" data-x>Fertig</button></header><label>Thema<select id="tTheme"></select></label><label>Schwierigkeit<select id="tDiff"><option value="0">Passt sich an</option><option value="-250">Leichter</option><option value="250">Schwerer</option></select></label><div><p class="mute" style="margin-bottom:4px">Taktikzahl neu setzen auf</p><div class="seg" id="lvSeg"></div></div></dialog>
-<dialog id="dS" aria-labelledby="dSh"><header><h2 id="dSh">Verlauf</h2><button class="btn" data-x>Schließen</button></header><svg id="chart" role="img" aria-label="Verlauf der Taktikzahl"></svg><h3>Trefferquote nach Thema</h3><div id="bars"></div><p class="mute">Die Taktikzahl ist geschätzt und nicht mit Elo oder DWZ vergleichbar. <span id="sync"></span></p><button class="btn" id="uOpen">Stand auf ein anderes Gerät übertragen</button><p class="mute">Version 0.1.5</p></dialog>
+<dialog id="dS" aria-labelledby="dSh"><header><h2 id="dSh">Verlauf</h2><button class="btn" data-x>Schließen</button></header><svg id="chart" role="img" aria-label="Verlauf der Taktikzahl"></svg><h3>Trefferquote nach Thema</h3><div id="bars"></div><p class="mute">Die Taktikzahl ist geschätzt und nicht mit Elo oder DWZ vergleichbar. <span id="sync"></span></p><button class="btn" id="uOpen">Stand auf ein anderes Gerät übertragen</button><p class="mute">Version 0.1.6</p></dialog>
 <dialog id="dU" aria-labelledby="dUh"><header><h2 id="dUh">Stand übertragen</h2><button class="btn" data-x>Schließen</button></header><p>Kopiere deinen Stand hier und füge ihn auf dem anderen Gerät an derselben Stelle ein. Beide Stände werden zusammengeführt.</p><button class="btn p" id="uCopy">Meinen Stand kopieren</button><label for="uTxt">Stand von einem anderen Gerät einfügen</label><textarea id="uTxt" rows="3" autocomplete="off" spellcheck="false"></textarea><button class="btn" id="uIn">Übernehmen</button><p id="uMsg" class="mute" role="status"></p></dialog>
 <dialog id="dK" aria-labelledby="dKh"><header><h2 id="dKh">Kurs</h2><button class="btn" data-x>Schließen</button></header><div id="kList"></div></dialog>
 <dialog id="dE" aria-labelledby="dEh"><header><h2 id="dEh">Endspiel wählen</h2><button class="btn" data-x>Schließen</button></header><ul class="list" id="eList"></ul></dialog>
-<dialog id="dP" aria-labelledby="dPh"><header><h2 id="dPh">Partie</h2><button class="btn" data-x>Schließen</button></header><div class="two"><label>Gegner<select id="pLv"></select></label><label>Du spielst<select id="pCol"><option value="1">Weiß</option><option value="-1">Schwarz</option><option value="0">Zufall</option></select></label></div><button class="btn p" id="pNew">Neue Partie starten</button><button class="btn" id="pPgn">PGN kopieren</button></dialog>
+<dialog id="dP" aria-labelledby="dPh"><header><h2 id="dPh">Partie</h2><button class="btn" data-x>Schließen</button></header><div class="two"><label>Gegner<select id="pLv"></select></label><label>Du spielst<select id="pCol"><option value="1">Weiß</option><option value="-1">Schwarz</option><option value="0">Zufall</option></select></label></div><label>Trainer<select id="pTr"><option value="1">Warnt vor groben Fehlern</option><option value="0">Aus</option></select></label><button class="btn p" id="pNew">Neue Partie starten</button><button class="btn" id="pPgn">PGN kopieren</button></dialog>
 <script src="engine.js"></script>
 <script>
 {
@@ -135,7 +135,7 @@ const END = [
   { id: 'ls', n: 'Läufer und Springer', l: 'Sehr schwer', f: '8/8/4k3/8/8/8/8/2B1K1N1 w - - 0 1', t: 'Das Matt gelingt nur in der Ecke mit der Farbe deines Läufers. Du hast 50 Züge.' }];
 
 // ---------- Speicherstand: sofort lokal, dazu in der Datenbank der Seite ----------
-let S = { t: 0, r: 650, n: 0, ok: 0, set: 0, hist: [], th: {}, days: [], seen: {}, rev: {}, end: {}, kurs: {}, kp: null, own: {}, heute: null, game: null };
+let S = { t: 0, r: 650, n: 0, ok: 0, set: 0, hist: [], th: {}, days: [], seen: {}, rev: {}, end: {}, kurs: {}, kp: null, own: {}, heute: null, tr: 1, game: null };
 const merge = (a, b) => {
   if (!b) return a; const [o, y] = (a.t || 0) >= (b.t || 0) ? [b, a] : [a, b], m = { ...S, ...o, ...y };
   m.seen = { ...o.seen, ...y.seen }; m.end = { ...o.end, ...y.end }; m.kurs = { ...o.kurs, ...y.kurs }; m.own = { ...o.own, ...y.own };
@@ -331,21 +331,40 @@ let G = null, ei = 0;
 $('pLv').innerHTML = Chess.LEVELS.map((l, i) => `<option value="${i}">${i + 1}: ${l.n}</option>`).join(''); $('pLv').value = 1;
 const RES = { patt: 'Patt', wdh: 'Dreimal dieselbe Stellung', 50: '50 Züge ohne Schlagen oder Bauernzug', material: 'Zu wenig Material zum Mattsetzen' };
 function loadGame() { G = S.game ? { ...S.game, m: [...S.game.m] } : null; if (G) { $('pLv').value = G.lv; } if (tab === 'partie') openGame(); }
-const keep = () => { S.game = { ...G, m: [...G.m], err: G.err || null }; save(); };
+const keep = () => { S.game = { ...G, m: [...G.m], err: G.err || null }; delete S.game.warn; delete S.game.busy; save(); };
 function newGame() { const c = +$('pCol').value || (Math.random() < .5 ? 1 : -1); G = { me: c, lv: +$('pLv').value, m: [], res: '', err: null }; keep(); $('dP').close(); openGame(); }
 function sanList() { const g = Game(); return G.m.map(u => { const m = g.find(u), s = g.san(m); g.make(m); return s; }); }
 function pUi(quiet) {
   const L = sanList(); $('moves').textContent = L.map((s, i) => i % 2 ? s : `${i / 2 + 1}. ${s}`).join('  '); $('moves').scrollLeft = 1e5; const end = !!G.res;
-  $('pHint').hidden = $('pBack').hidden = $('pGive').hidden = end; $('pRev').hidden = !end || G.m.length < 4 || !!G.err; $('pPgn').hidden = !G.m.length; const er = end && G.err?.length; $('pNxt').hidden = !er; $('moves').hidden = !!er; $('pPrev').hidden = !er || er < 2; $('pNxt').textContent = er > 1 ? 'Nächster Fehler' : 'Fehler zeigen'; $('pMenu').firstChild.textContent = end ? 'Neue Partie' : `Stufe ${G.lv + 1}: ${Chess.LEVELS[G.lv].n}`;
-  if (end) { task(G.res === 'sieg' ? 'Du hast gewonnen.' : G.res === 'verlust' ? 'Der Computer hat gewonnen.' : 'Remis.'); if (!quiet) say('psay', G.res === 'sieg' ? 'Gewonnen!' : G.res === 'verlust' ? 'Verloren' : 'Remis', G.why + '.', G.res === 'sieg' ? 'g' : ''); }
+  const w = !!G.warn; $('pTake').hidden = $('pGo').hidden = !w; $('pHint').hidden = $('pBack').hidden = $('pGive').hidden = end || w; $('pRev').hidden = !end || G.m.length < 4 || !!G.err; $('pPgn').hidden = !G.m.length; const er = end && G.err?.length; $('pNxt').hidden = !er; $('moves').hidden = !!er || !!G.warn; $('pPrev').hidden = !er || er < 2; $('pNxt').textContent = er > 1 ? 'Nächster Fehler' : 'Fehler zeigen'; $('pMenu').firstChild.textContent = end ? 'Neue Partie' : `Stufe ${G.lv + 1}: ${Chess.LEVELS[G.lv].n}${S.tr ? ', mit Trainer' : ''}`;
+  if (end) { task(G.res === 'sieg' ? 'Du hast gewonnen.' : G.res === 'verlust' ? 'Der Computer hat gewonnen.' : 'Remis.'); if (!quiet) say('psay', G.res === 'sieg' ? 'Gewonnen!' : G.res === 'verlust' ? 'Verloren' : 'Remis', G.why + '.' + (G.tw ? ` Der Trainer hat dich ${G.tw === 1 ? 'einmal' : G.tw + ' Mal'} gewarnt.` : ''), G.res === 'sieg' ? 'g' : ''); }
   else { const mine = B.g.turn === G.me; task(mine ? `${seite(G.me)} am Zug.` : `${seite(-G.me)} denkt nach.`); if (!quiet) say('psay', mine ? 'Du bist am Zug' : 'Einen Moment', `Du spielst mit ${seite(G.me)}.${B.g.inCheck() && mine ? ' Dein König steht im Schach.' : ''}`); }
 }
-function openGame() { ++run; show(Chess.START, G.me < 0, G.res ? 0 : G.me); for (const u of G.m) { const m = B.g.find(u); B.g.make(m); B.last = m; } draw(); B.onMove = pMove; G.busy = false; pUi(); if (!G.res && B.g.turn !== G.me) reply(); }
+function openGame() { ++run; show(Chess.START, G.me < 0, G.res ? 0 : G.me); for (const u of G.m) { const m = B.g.find(u); B.g.make(m); B.last = m; } draw(); B.onMove = pMove; G.busy = false; G.warn = null; pUi(); if (!G.res) B.g.turn !== G.me ? reply() : vorher(); }
 function pEnd() { const o = B.g.over(); if (!o) return false; G.res = o === 'matt' ? (B.g.turn === G.me ? 'verlust' : 'sieg') : 'remis'; G.why = o === 'matt' ? 'Schachmatt' : RES[o]; B.me = 0; const d = day(); if (!S.days.includes(d)) S.days.push(d); return true; }
-async function reply() { const me = run; G.busy = true; const [r] = await Promise.all([ask({ moves: G.m, level: G.lv }), wait(450)]); if (me !== run) return; G.busy = false; G.m.push(r.uci); play(B.g.find(r.uci)); pEnd(); keep(); pUi(); }
-function pMove(m) { if (G.busy || G.res) return; G.m.push(B.g.uci(m)); play(m); const e = pEnd(); keep(); pUi(); if (!e) reply(); }
+async function reply() { const me = run; G.busy = true; const [r] = await Promise.all([ask({ moves: G.m, level: G.lv }), wait(450)]); if (me !== run) return; G.busy = false; G.m.push(r.uci); play(B.g.find(r.uci)); pEnd(); keep(); pUi(); vorher(); }
+// ---------- Trainer: prüft deinen Zug, bevor er gilt ----------
+let vor = null; // Bewertung der Stellung, in der du am Zug bist; läuft schon, während du überlegst
+const vorher = () => { vor = S.tr && !G.res ? { n: G.m.length, p: ask({ moves: G.m, ms: 350 }) } : null; };
+const DAT = ['', 'deinem Bauern', 'deinem Springer', 'deinem Läufer', 'deinem Turm', 'deiner Dame'];
+function spiele(u) { G.warn = null; G.m.push(u); const e = pEnd(); keep(); pUi(); if (!e) reply(); }
+async function pMove(m) {
+  if (G.busy || G.res || G.warn) return; const u = B.g.uci(m); play(m); if (!S.tr || B.g.over()) return spiele(u);
+  const me = run; G.busy = true; if (vor?.n !== G.m.length) vorher(); say('psay', 'Einen Moment', 'Dein Trainer schaut kurz drüber.');
+  const a = await vor.p; if (me !== run) return; if (a?.uci === u) { G.sv = a.v; G.sn = G.m.length + 1; return spiele(u); }
+  const r = await ask({ moves: [...G.m, u], ms: 400 }); if (me !== run) return; const nv = r?.uci ? -r.v : 0;
+  // Maßstab ist die Lage vor dem Gegenzug: Eine verpasste Chance ist keine Warnung wert, ein Verlust schon
+  const alt = G.sn === G.m.length - 1 ? Math.min(a.v, G.sv) : a.v;
+  if (!r?.uci || winp(alt) - winp(nv) < 15) { G.sv = nv; G.sn = G.m.length + 1; return spiele(u); }
+  G.busy = false; G.warn = { u, nv }; G.tw = (G.tw || 0) + 1; B.me = 0; pUi(true); const x = B.g.find(r.uci), s = B.g.san(x), c = Math.abs(B.g.b[to(x)]), mt = r.v > 29000 ? Math.ceil((30000 - r.v) / 2) : 0;
+  B.arrows = [[x, '#d8412f']]; marks(); task('Bist du sicher?', G.me);
+  say('psay', 'Moment!', mt === 1 ? `Darauf käme ${s.replace('#', '')}, und du bist matt.` : mt ? `Nach ${s} droht dir Matt in ${mt} Zügen.` : c > 1 ? `Darauf käme ${s}. Schau, was dann mit ${DAT[c]} auf ${name(to(x))} passiert.` : `Darauf käme ${s}, und du stehst deutlich schlechter.`, 'r');
+}
+$('pTake').onclick = () => { if (!G.warn) return; G.warn = null; back(); B.me = G.me; keep(); pUi(true); say('psay', 'Such einen anderen Zug', 'Frag dich vorher: Was droht, und was ist danach ungedeckt?'); };
+$('pGo').onclick = () => { if (!G.warn) return; const w = G.warn; G.sv = w.nv; G.sn = G.m.length + 1; B.me = G.me; B.arrows = []; marks(); spiele(w.u); };
+$('pTr').onchange = () => { S.tr = +$('pTr').value; save(); if (G && !G.res) { pUi(!!G.warn); if (B.g.turn === G.me && !G.warn) vorher(); } };
 $('pNew').onclick = newGame; $('pHint').onclick = () => { if (!G.busy && !G.res) hintFor('psay'); };
-$('pBack').onclick = () => { const n = B.g.turn === G.me ? 2 : 1; if (G.res || G.m.length < n || (G.me < 0 && G.m.length <= n)) return; ++run; for (let i = 0; i < n; i++) { G.m.pop(); back(); } G.busy = false; keep(); pUi(); };
+$('pBack').onclick = () => { if (G.busy && B.g.turn !== G.me && B.g.hist.length > G.m.length) { ++run; back(); G.busy = false; pUi(); vorher(); return; } const n = B.g.turn === G.me ? 2 : 1; if (G.res || G.m.length < n || (G.me < 0 && G.m.length <= n)) return; ++run; for (let i = 0; i < n; i++) { G.m.pop(); back(); } G.busy = false; keep(); pUi(); vorher(); };
 let sure = 0; $('pGive').onclick = () => { if (Date.now() - sure > 4000) { sure = Date.now(); $('pGive').textContent = 'Wirklich aufgeben?'; setTimeout(() => $('pGive').textContent = 'Aufgeben', 4000); return; } sure = 0; ++run; G.res = 'verlust'; G.why = 'Aufgegeben'; B.me = 0; keep(); pUi(); };
 $('pPgn').onclick = async () => { const L = Game(), a = G.m.map(u => { const m = L.find(u), s = L.san(m, 'NBRQK'); L.make(m); return s; }), r = !G.res ? '*' : G.res === 'remis' ? '1/2-1/2' : (G.res === 'sieg') === (G.me > 0) ? '1-0' : '0-1', d = new Date(), txt = `[Event "Schachtraining"]\n[Date "${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, 0)}.${String(d.getDate()).padStart(2, 0)}"]\n[White "${G.me > 0 ? 'Ich' : 'Computer'}"]\n[Black "${G.me > 0 ? 'Computer' : 'Ich'}"]\n[Result "${r}"]\n\n${a.map((s, i) => i % 2 ? s : `${i / 2 + 1}. ${s}`).join(' ')} ${r}`; try { await navigator.clipboard.writeText(txt); $('pPgn').textContent = 'Kopiert'; } catch { $('pPgn').textContent = 'Kopieren nicht möglich'; } setTimeout(() => $('pPgn').textContent = 'PGN kopieren', 2000); };
 const winp = v => 100 / (1 + Math.exp(-.0037 * Math.max(-2000, Math.min(2000, v))));
@@ -369,7 +388,7 @@ function showErr(k) {
   say('psay', `${B.g.san(b)} statt ${B.g.san(a)}`, `Gelb ist besser, rot war dein Zug. Gewinnchance etwa ${x.a} % auf ${x.z} %.${x.o ? ' Kommt in deine Wiederholung.' : ''}`);
 }
 $('pNxt').onclick = () => showErr($('task').textContent.startsWith('Fehler') ? ei + 1 : 0); $('pPrev').onclick = () => showErr($('task').textContent.startsWith('Fehler') ? ei - 1 : -1);
-$('pMenu').onclick = () => $('dP').showModal();
+$('pMenu').onclick = () => { $('pTr').value = S.tr ? 1 : 0; $('dP').showModal(); };
 
 // ---------- Fortschritt ----------
 const plan = () => { if (!KL.length || !P.length) return S.heute?.d === day() ? S.heute : null; if (S.heute?.d !== day()) { const l = KL.find(x => !S.kurs[x.id]), e = !l && END.find(x => !S.end[x.id]); S.heute = { d: day(), rev: Math.min(5, due().length), rd: 0, nd: 0, lek: l ? l.id : '', es: e ? e.id : '' }; } return S.heute; };

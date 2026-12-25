@@ -6,7 +6,7 @@ Schach lernen und trainieren, als installierbare Web-App. Läuft offline, ohne K
 - **Kurs:** 50 geführte Lektionen in zehn Kapiteln, von den Grundlagen bis zu berühmten Mattbildern
 - **Taktik:** 817 Aufgaben, Schwierigkeit passt sich an, Fehler kommen wieder
 - **Endspiele:** 11 Stellungen gegen den Computer
-- **Partie:** sieben Spielstufen, danach Auswertung der größten Fehler
+- **Partie:** sieben Spielstufen, auf Wunsch mit Trainer, der vor groben Fehlern warnt, danach Auswertung der größten Fehler
 
 Der Stand liegt nur im Browser (localStorage-Schlüssel `schach`, nicht umbenennen). Übertragen: Heute, Verlauf und Trefferquote, Stand übertragen.
 
